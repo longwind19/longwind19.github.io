@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <base href="/">
+    <meta charset="UTF-8">
+    <meta name="description" content="简单实用的小工具集合">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="favicon.png"/>
+    <title>我的导航中心</title>
+    <link rel="preload" href="main.dart.js" as="script">
+    <link rel="preload" href="assets/assets/fonts/LXGWWenKai-Regular.ttf" as="font" type="font/ttf" crossorigin>
+    <style>
+        #app-loading {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            background: #F3F4F6;
+            color: #4B5563;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+        #app-loading .spinner {
+            width: 34px;
+            height: 34px;
+            box-sizing: border-box;
+            border: 3px solid #E5E7EB;
+            border-top-color: #4F46E5;
+            border-radius: 50%;
+            animation: app-spin 0.8s linear infinite;
+        }
+        #app-loading .title {
+            font-size: 17px;
+            font-weight: 600;
+            color: #1F2937;
+        }
+        #app-loading .hint {
+            font-size: 13px;
+            color: #9CA3AF;
+        }
+        #app-loading .elapsed {
+            font-size: 12px;
+            color: #C0C4CC;
+        }
+        @keyframes app-spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div id="app-loading">
+        <div class="spinner"></div>
+        <div class="title">我的导航中心</div>
+        <div class="hint" id="app-loading-hint">正在加载应用…</div>
+        <div class="elapsed" id="app-loading-elapsed"></div>
+    </div>
+    <script src="flutter_bootstrap.js" async></script>
+    <script>
+        (function () {
+            var start = Date.now();
+            var timer = setInterval(function () {
+                var elapsed = document.getElementById('app-loading-elapsed');
+                if (!elapsed) return;
+                var sec = Math.round((Date.now() - start) / 1000);
+                elapsed.textContent = '已等待 ' + sec + ' 秒';
+                if (sec >= 8) {
+                    var hint = document.getElementById('app-loading-hint');
+                    if (hint) hint.textContent = '首次加载需下载约 10MB 资源，通常需 20~40 秒，加载后会缓存';
+                }
+            }, 1000);
+            window.addEventListener('flutter-first-frame', function () {
+                clearInterval(timer);
+                var el = document.getElementById('app-loading');
+                if (el && el.parentNode) el.parentNode.removeChild(el);
+            });
+        })();
+    </script>
+</body>
+</html>
